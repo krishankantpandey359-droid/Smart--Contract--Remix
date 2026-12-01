@@ -33,3 +33,13 @@ env/
 Thumbs.db
 .vscode/
 .idea/
+
+# Foundry generated build output and local state
+out/
+cache/
+broadcast/
+.deps/
+.states/
+
+# Node.js dependencies
+node_modules/
