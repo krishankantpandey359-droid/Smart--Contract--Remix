@@ -7,6 +7,7 @@ on:
       - "foundry.toml"
       - "test/**"
       - ".github/workflows/solidity-tests.yml"
+      - ".gitignore"
   push:
     branches: [main]
     paths:
