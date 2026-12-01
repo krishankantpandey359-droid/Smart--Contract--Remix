@@ -1,5 +1,10 @@
 # Smart Contract Remix
 
+## GitHub Actions
+
+[![CI](https://github.com/krishankantpandey359-droid/Smart--Contract--Remix/actions/workflows/solidity-tests.yml/badge.svg?branch=main)](https://github.com/krishankantpandey359-droid/Smart--Contract--Remix/actions/workflows/solidity-tests.yml)
+
+
 A learning project containing five Solidity contracts: Ether time-locking, equal-value multi-send, on-chain polling, basic storage, and a Hello World example.
 
 ## Contracts
