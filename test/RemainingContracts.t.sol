@@ -208,7 +208,7 @@ contract RemainingContractsTest {
         PollingSystem polling = new PollingSystem();
         string[] memory options = new string[](21);
         for (uint256 i = 0; i < options.length; i++) {
-            options[i] = string.concat("Option ", vm.toString(i));
+            options[i] = "Option";
         }
         vm.expectRevert(abi.encodeWithSignature("Error(string)", "Too many options"));
         polling.createPoll("Bounded poll", options, 100);
