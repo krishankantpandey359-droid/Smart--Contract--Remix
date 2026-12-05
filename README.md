@@ -12,8 +12,8 @@ A learning project containing five Solidity contracts: Ether time-locking, equal
 | Contract | Purpose | Important behavior |
 |---|---|---|
 | `CryptoLocking.sol` | Lock Ether and withdraw after a chosen duration | Deposits from the same address accumulate. A later deposit never shortens the existing unlock time. The deposit record is cleared before the withdrawal call. |
-| `MultiSend.sol` | Split the transaction's Ether equally across recipients | Rejects an empty recipient list, zero Ether, non-divisible amounts, zero addresses, and failed transfers. A failed recipient reverts the complete transaction. |
-| `PollingSystem.sol` | Create polls, accept votes, and return a winner after the poll ends | Each address gets one vote per poll. The first option wins ties. If nobody votes, the first option is returned with zero votes. |
+| `MultiSend.sol` | Split the transaction's Ether equally across recipients | Rejects an empty list, more than 100 recipients, zero Ether, non-divisible amounts, zero addresses, and failed transfers. A failed recipient reverts the complete transaction. |
+| `PollingSystem.sol` | Create polls, accept votes, and return a winner after the poll ends | Requires 2–20 options. Each address gets one vote per poll. The first option wins ties. If nobody votes, the first option is returned with zero votes. |
 | `SimpleStorage.sol` | Store an unsigned integer and increment or decrement it | Decrementing when the value is zero reverts under Solidity 0.8 checked arithmetic. |
 | `contracts/HelloWorld.sol` | Return a basic Hello World string | Read-only example function. |
 
@@ -48,8 +48,8 @@ These instructions describe a manual Remix workflow. They do not claim that the 
 ## Security and usage notes
 
 - `CryptoLocking` uses a checked low-level call for withdrawals and clears the caller's deposit record before making the external call. Contract-wallet withdrawals are covered by a regression test.
-- `MultiSend` makes an external call to each recipient. A recipient contract executes code during receipt. Only send Ether to recipient addresses you trust. A revert from any recipient reverts the whole transaction.
-- `PollingSystem` rejects whitespace-only titles/options and exact duplicate option strings. Duplicate comparison is byte-for-byte, so labels differing by whitespace or letter case remain distinct. The contract does not provide poll-owner permissions or vote privacy. Votes are publicly readable on-chain.
+- `MultiSend` makes an external call to each recipient and caps each batch at 100 recipients to bound loop work and gas use. A recipient contract executes code during receipt. Only send Ether to recipient addresses you trust. A revert from any recipient reverts the whole transaction.
+- `PollingSystem` caps polls at 20 options to bound duplicate checks and winner calculation. It rejects whitespace-only titles/options and exact duplicate option strings. Duplicate comparison is byte-for-byte, so labels differing by whitespace or letter case remain distinct. The contract does not provide poll-owner permissions or vote privacy. Votes are publicly readable on-chain.
 - Polls with tied vote counts return the earliest option in the stored option list. A poll with no votes also returns its first option, with a count of zero.
 - These contracts are educational examples. The automated tests are regression checks, not a formal security audit. Review the code and obtain an independent audit before using real funds or deploying in production.
 
