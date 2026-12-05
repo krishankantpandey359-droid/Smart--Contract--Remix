@@ -193,6 +193,27 @@ contract RemainingContractsTest {
         require(votes == 0, "unexpected votes");
     }
 
+
+    function testMultiSendRejectsTooManyRecipients() external {
+        MultiSend sender = new MultiSend();
+        address payable[] memory recipients = new address payable[](101);
+        for (uint256 i = 0; i < recipients.length; i++) {
+            recipients[i] = payable(address(this));
+        }
+        vm.expectRevert(abi.encodeWithSignature("Error(string)", "Too many recipients"));
+        sender.multiSend{value: 101}(recipients);
+    }
+
+    function testPollingRejectsTooManyOptions() external {
+        PollingSystem polling = new PollingSystem();
+        string[] memory options = new string[](21);
+        for (uint256 i = 0; i < options.length; i++) {
+            options[i] = string.concat("Option ", vm.toString(i));
+        }
+        vm.expectRevert(abi.encodeWithSignature("Error(string)", "Too many options"));
+        polling.createPoll("Bounded poll", options, 100);
+    }
+
     function testSimpleStorageIncrementAndDecrement() external {
         SimpleStorage storageContract = new SimpleStorage();
         storageContract.increment();
