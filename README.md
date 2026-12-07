@@ -74,7 +74,7 @@ These instructions describe a manual Remix workflow. They do not claim that the 
 
 ## Test status
 
-Latest successful main-branch GitHub Actions run verified on 1 December 2026: [run #46624247750](https://github.com/krishankantpandey359-droid/Smart--Contract--Remix/actions/runs/46624247750). This confirms the configured automated checks for that commit, not every manual or deployment feature.
+For the current workflow status and complete run history, see the [GitHub Actions page](https://github.com/krishankantpandey359-droid/Smart--Contract--Remix/actions). The CI badge near the top of this README links to the project's configured workflow.
 
 ## Author
 
