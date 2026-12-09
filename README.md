@@ -32,7 +32,7 @@ From the repository root:
 forge test -vv
 ```
 
-The test suite covers deposit accumulation and lock extension, locked withdrawals, contract-wallet withdrawals, multi-send validation and atomic reverts, poll validation and voting rules, tie/zero-vote behavior, and storage underflow behavior.
+The test suite covers deposit accumulation and lock extension, locked withdrawals, contract-wallet withdrawals, multi-send validation and atomic reverts, poll validation and voting rules, tie/zero-vote behavior, storage underflow behavior, fuzzed input combinations, and a stateful SimpleStorage invariant. GitHub Actions also runs Slither static analysis and fails on high-severity findings.
 
 ## Compile and deploy with Remix
 
