@@ -38,6 +38,20 @@ contract RemainingContractsTest {
         require(address(second).balance == 1 ether, "second share incorrect");
     }
 
+    function testMultiSendAllowsDuplicateRecipientsAsSeparateShares() external {
+        vm.deal(address(this), 2 ether);
+        MultiSend sender = new MultiSend();
+        AcceptEther recipient = new AcceptEther();
+        address payable[] memory recipients = new address payable[](2);
+        recipients[0] = payable(address(recipient));
+        recipients[1] = payable(address(recipient));
+
+        sender.multiSend{value: 2 ether}(recipients);
+
+        require(address(recipient).balance == 2 ether, "duplicate recipient did not receive both shares");
+        require(address(sender).balance == 0, "Ether remained in sender");
+    }
+
     function testMultiSendRejectsEmptyRecipients() external {
         MultiSend sender = new MultiSend();
         address payable[] memory recipients = new address payable[](0);
