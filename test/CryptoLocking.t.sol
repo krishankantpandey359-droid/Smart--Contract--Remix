@@ -21,6 +21,31 @@ contract ContractWallet {
     }
 }
 
+contract ReentrantWallet {
+    CryptoLocking public immutable locker;
+    bool public reentryAttempted;
+    bool public reentrySucceeded;
+
+    constructor(CryptoLocking _locker) {
+        locker = _locker;
+    }
+
+    function depositLock(uint256 lockTime) external payable {
+        locker.deposit{value: msg.value}(lockTime);
+    }
+
+    function withdraw() external {
+        locker.withdraw();
+    }
+
+    receive() external payable {
+        reentryAttempted = true;
+        (reentrySucceeded, ) = address(locker).call(
+            abi.encodeWithSignature("withdraw()")
+        );
+    }
+}
+
 contract CryptoLockingTest {
     Vm private constant vm =
         Vm(address(uint160(uint256(keccak256("hevm cheat code")))));
@@ -98,4 +123,20 @@ contract CryptoLockingTest {
         (uint256 amount, ) = locker.deposits(address(wallet));
         require(amount == 0, "wallet deposit record was not cleared");
     }
+    function testWithdrawalBlocksReentrantWithdrawAfterClearingDeposit() external {
+        CryptoLocking locker = new CryptoLocking();
+        ReentrantWallet wallet = new ReentrantWallet(locker);
+        vm.deal(address(this), 1 ether);
+
+        wallet.depositLock{value: 1 ether}(1);
+        vm.warp(block.timestamp + 1);
+        wallet.withdraw();
+
+        require(address(wallet).balance == 1 ether, "wallet did not receive Ether");
+        require(wallet.reentryAttempted(), "wallet did not attempt reentrancy");
+        require(!wallet.reentrySucceeded(), "reentrant withdrawal unexpectedly succeeded");
+        (uint256 amount, ) = locker.deposits(address(wallet));
+        require(amount == 0, "deposit record was not cleared");
+    }
+
 }
