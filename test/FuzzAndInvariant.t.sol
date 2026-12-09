@@ -19,7 +19,7 @@ contract SimpleStorageStatefulInvariantHandler {
         store = new SimpleStorage();
     }
 
-    function apply(bool shouldIncrement) external {
+    function recordAction(bool shouldIncrement) external {
         if (shouldIncrement) {
             store.increment();
             expectedValue += 1;
@@ -38,7 +38,7 @@ contract SimpleStorageInvariantTest {
         // Bound each generated sequence so invariant checks stay inexpensive.
         uint256 actionCount = actions.length > 128 ? 128 : actions.length;
         for (uint256 i = 0; i < actionCount; i++) {
-            handler.apply((uint8(actions[i]) & 1) == 1);
+            handler.recordAction((uint8(actions[i]) & 1) == 1);
             require(
                 handler.store().value() == handler.expectedValue(),
                 "invariant: stored value diverged from successful operations"
