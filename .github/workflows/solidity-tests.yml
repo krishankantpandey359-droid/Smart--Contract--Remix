@@ -1,6 +1,7 @@
 name: Solidity tests and static analysis
 
 on:
+  workflow_dispatch:
   pull_request:
     paths:
       - "**.sol"
