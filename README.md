@@ -79,7 +79,3 @@ For the current workflow status and complete run history, see the [GitHub Action
 ## Author
 
 Srishti Pandey
-
-## Internship dataset context
-
-The dataset or project data supplied for this internship assignment was provided to me by the company during my internship. This describes how I received the working data for the assignment. It does not mean that I created the underlying dataset or that the company was its original publisher. Where this README identifies an upstream public dataset, its original source and applicable attribution remain the dataset provenance. Where the original source, licence, or publication rights are not documented, they remain unverified.
